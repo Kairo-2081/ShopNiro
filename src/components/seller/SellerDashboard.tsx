@@ -675,7 +675,7 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
 
                       {/* Fulfillment Status Selector */}
                       <div className="flex items-center gap-2">
-                        <span className="text-surface-500 dark:text-surface-400 font-medium">{t('fulfillment')}:</span>
+                        <span className="text-surface-500 dark:text-surface-400 font-medium">{t('fulfillment')}</span>
                         <select
                           value={fulfillmentStatus}
                           onChange={(e) => onUpdateOrderStatus(order.Order_ID, e.target.value)}
