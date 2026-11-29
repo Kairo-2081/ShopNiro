@@ -41,7 +41,11 @@ jobs:
           echo "dump size: $size bytes"
           # A real dump of this app is hundreds of KB. A tiny file means something failed silently.
           if [ "$size" -lt 100000 ]; then echo "dump is suspiciously small" >&2; exit 1; fi
-          /usr/lib/postgresql/17/bin/pg_restore --list backup.dump | grep -q "TABLE DATA public orders"
+          # Write the table of contents to a file first. Piping straight into `grep -q` lets grep exit at the
+          # first match, pg_restore then dies on a broken pipe, and pipefail fails a good backup.
+          /usr/lib/postgresql/17/bin/pg_restore --list backup.dump > backup.toc
+          if ! grep -q "TABLE DATA public orders" backup.toc; then echo "dump has no orders data" >&2; exit 1; fi
+          rm -f backup.toc
 
       - name: Encrypt (age public key) and delete the plaintext
         run: |
