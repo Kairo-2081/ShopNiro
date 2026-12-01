@@ -6,7 +6,7 @@
 // ships unbundled React and says nothing about what a visitor downloads.
 //
 // Two scenarios, because they take different roads to the same screen:
-//   guest      opens the site, taps "Explore Marketplace", waits for the first product card
+//   guest      opens the site, taps the landing page's "Browse products" button, waits for the first product card
 //   returning  a signed-in customer opens the site and lands on the storefront directly
 //
 // Render serves the site over HTTP/2, where twenty small requests share one connection. A plain Node server speaks
@@ -113,7 +113,7 @@ async function oneRun(browser, scenario, returningState) {
       const mark = (key) => { if (window.__marks[key] === undefined) window.__marks[key] = performance.now(); };
       const check = () => {
         if (guest && window.__marks.tap === undefined) {
-          const button = [...document.querySelectorAll('button')].find((candidate) => /Explore Marketplace/i.test(candidate.textContent || ''));
+          const button = [...document.querySelectorAll('button')].find((candidate) => /^\s*(Browse products|Explore marketplace)\s*$/i.test(candidate.textContent || ''));
           if (button) { mark('button'); mark('tap'); button.click(); }
         }
         if ((!guest || window.__marks.tap !== undefined) && (document.body?.innerText || '').includes(name)) mark('product');
@@ -137,7 +137,7 @@ async function oneRun(browser, scenario, returningState) {
     tapMs = Math.round(marks.tap ?? 0);
   } else {
     if (scenario === 'guest') {
-      await page.getByRole('button', { name: 'Explore Marketplace' }).click();
+      await page.getByRole('button', { name: /^(Browse products|Explore marketplace)$/i }).first().click();
     }
     try {
       await page.getByText(productName, { exact: false }).first().waitFor({ state: 'visible', timeout: 60_000 });
