@@ -33,7 +33,7 @@ admins, and delivery riders in one order journey.
 [Product tour](#product-tour) · [How an order moves](#how-an-order-moves) ·
 [Payments and money](#payments-and-money) · [Data model](#data-model) ·
 [Architecture](#architecture) · [Performance](#performance) ·
-[Benchmarks](#benchmarks) · [Quality](#quality-and-safety) · [Get started](#get-started) ·
+[Benchmarks](#benchmarks) · [Targets](#target-benchmarks) · [Quality](#quality-and-safety) · [Get started](#get-started) ·
 [Status](#project-status-and-next-steps)
 
 </div>
@@ -530,6 +530,19 @@ The local benchmarks need a throwaway PostgreSQL built with `npm run migrate` an
 against a non-local `DATABASE_URL`; setup is in [`docs/benchmarks.md`](docs/benchmarks.md). The
 full evidence table, including what is not yet proven, is under
 [Launch evidence](#launch-evidence-measured-21-nov-2026).
+
+## Target benchmarks
+
+Where the numbers should go next, and how. The Lighthouse rows are measured with PageSpeed
+Insights on the live site, after a warm-up visit, like the [Benchmarks](#benchmarks) above.
+
+| Metric | Now | Target | How to get there |
+| --- | --- | --- | --- |
+| Lighthouse performance, mobile | 91 | **95 or higher** | The three rows below are what Lighthouse itself lists as the biggest savings. |
+| Largest Contentful Paint, mobile | 3.3 s | **2.5 s or less** (Google's "good") | The largest element is the map poster, `/map-poster-en.webp` (43 KB). React sets its address (`mapPosterFor` in `src/components/landing/map/posters.ts`), so the browser only finds it after the JavaScript runs: 310 ms before it starts loading, then 490 ms before it is drawn. Add `<link rel="preload" as="image" href="/map-poster-en.webp" fetchpriority="high">` to `index.html` and `fetchpriority="high"` to the `<img>`. |
+| Render-blocking time | 450 ms from `theme-init.js` | **0** | The 1.4 KB script blocks the first paint. Inline it in `index.html` and add its `sha256` hash to `scriptSrc` in `server/middleware/csp.ts`, which today allows only `'self'`. |
+| Image bytes on the home page | ~458 KB Lighthouse says can be saved | **under 100 KB** | Seller logos come full-size from Supabase Storage (185 KB) and are shown at 48×48. Request them resized through Supabase's image transformation, or store a 96 px thumbnail when a seller uploads a logo. |
+| Real phone | Not measured | **LCP under 2.5 s on a mid-range Android over 4G** | The lab numbers here and in [Performance](#performance) are emulated. Time a real device through Chrome remote debugging, or a WebPageTest phone, and record it next to them. |
 
 ## Quality and safety
 
