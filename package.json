@@ -117,5 +117,8 @@
         "portable"
       ]
     }
+  },
+  "overrides": {
+    "tar": "^8.0.5"
   }
 }
