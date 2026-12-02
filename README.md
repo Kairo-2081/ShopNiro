@@ -33,7 +33,7 @@ admins, and delivery riders in one order journey.
 [Product tour](#product-tour) · [How an order moves](#how-an-order-moves) ·
 [Payments and money](#payments-and-money) · [Data model](#data-model) ·
 [Architecture](#architecture) · [Performance](#performance) ·
-[Quality](#quality-and-safety) · [Get started](#get-started) ·
+[Benchmarks](#benchmarks) · [Quality](#quality-and-safety) · [Get started](#get-started) ·
 [Status](#project-status-and-next-steps)
 
 </div>
@@ -508,6 +508,28 @@ not. It is a controlled lab measure, not real visitors, and **no real phone has
 been tested yet**. Method, raw tables, profile and what is left:
 [`docs/performance.md`](./docs/performance.md). Re-run it with
 `npm run perf:storefront`.
+
+## Benchmarks
+
+Every benchmark for ShopNiro in one place: what was measured, the result, and the command that
+reproduces it. The live-site numbers come from Google's servers; everything else ran on a
+disposable local database and stub payment gateway, so it times the code, not production.
+
+| Benchmark | Result | Measured | Rerun it |
+| --- | --- | --- | --- |
+| **Lighthouse, live site, mobile** | Performance **91**, accessibility **100**, best practices **100**, SEO 92; LCP 3.3 s, TBT 100 ms, CLS 0 | 2 Dec 2026, [PageSpeed Insights](https://pagespeed.web.dev/analysis/https-shopniro-onrender-com/gs15cqugs3qg299x6e3j7x?form_factor=mobile), after one warm-up visit | `npx lighthouse https://shopniro.onrender.com/` |
+| **Lighthouse, live site, desktop** | Performance **100**, accessibility 100, best practices 100, SEO 92; LCP 0.8 s | Same run | `npx lighthouse https://shopniro.onrender.com/ --preset=desktop` |
+| **First product card, emulated Pixel 5 on 4G** | 1.89 s median, 2.06 s slowest (in-page timing); budget 3 s | Lab, 7–15 runs ([Performance](#performance)) | `npm run perf:storefront` |
+| **First-load JS and CSS** | 149 of 150 kB gzipped; 199 kB transferred with Brotli | Every build | `npm run build` (fails over budget) |
+| **Concurrent checkouts** | 20 rounds of 50 customers racing for 20 units: exactly 20 orders each round, no oversell, no duplicate IDs | 21 Nov 2026 | `npm run bench:checkout` |
+| **Checkout latency** | 1,000 of 1,000 succeeded; p50 128 ms, p95 207 ms, p99 224 ms | 21 Nov 2026 | `npm run bench:checkout` |
+| **Payment init and idempotency** | Latency at 10–80 simultaneous checkouts; duplicate inits, refunds and confirmations create one record | Stub gateway, 120 ms | `npm run bench:payments -- load` ([how](docs/benchmarks.md)) |
+| **Test suite** | 68 serial + 235 parallel Node tests; 173 browser tests passed | 21 Nov 2026 | `npm test`, `npm run e2e` |
+
+The local benchmarks need a throwaway PostgreSQL built with `npm run migrate` and refuse to run
+against a non-local `DATABASE_URL`; setup is in [`docs/benchmarks.md`](docs/benchmarks.md). The
+full evidence table, including what is not yet proven, is under
+[Launch evidence](#launch-evidence-measured-21-nov-2026).
 
 ## Quality and safety
 
