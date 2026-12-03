@@ -4,6 +4,17 @@ Status: **not done.** These are repository and host settings. Nothing in code ca
 with could not read or change the `production` environment, so the current state is unverified. Do the steps, then record
 the result in [the status table](README.md).
 
+## Progress (checked 4 Dec 2026)
+
+| Step | State | Evidence |
+| --- | --- | --- |
+| 2. `production` branch | Done | Branch exists; CI push runs on it pass. |
+| 3. Deployment branches limited to `production` | Done | A migrate run started from `main` on 29 Nov was refused: "Branch main is not allowed to deploy to production due to environment protection rules". |
+| 3. Required reviewer | Not verified | The Environments API is not readable from the tooling used for this check. Confirm in **Settings, Environments, production**. |
+| 4. Render production service on the `production` branch | **Not done** | Render shows the production service still on branch `main` with autodeploy on every commit. Turn autodeploy off and set the branch before the next deploy. |
+| 6. `EXPECTED_DATABASE_REF` in production | Done | The production `status` run on 29 Nov passed "Database target check". |
+| 6. `EXPECTED_DATABASE_REF` in staging | Not verified | No staging migrate run since. |
+
 ## Why each one matters
 
 - **Required reviewer on the `production` environment.** Without it, anyone who can run the deploy workflow can deploy to

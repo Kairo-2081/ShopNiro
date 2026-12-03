@@ -21,6 +21,14 @@ plans change.
 - **Payment callbacks.** The gateway calls the server after a payment. If the service is asleep or restarting, the callback
   can be slow or fail. The nightly reconciliation is the safety net; how the gateway retries has not been checked.
 
+## It happened: suspension from 28 Nov to 1 Dec 2026
+
+Render's event log for the production service shows it **suspended at 03:41 UTC on 28 Nov 2026, reason "Free Tier Usage
+Exceeded"**, and resumed at 01:23 UTC on 1 Dec when the monthly hours reset. For those three days every request got HTTP 503:
+the scheduled jobs, the nightly reconciliation and the schema watch all failed, and the storefront was down. The workspace runs
+six free web services, four of them other projects, so the shared hours ran out with days of the month left. It will happen
+again each month until production moves to a paid instance or the other free services are suspended.
+
 ## What to do about it
 
 - Before the first live payment ([first live payment](first-live-payment.md)), either move production to the cheapest paid
@@ -36,6 +44,6 @@ plans change.
 | Date decided | 15 Nov 2026 |
 | Decided by | The owner |
 | Plan for staging / production | free / free |
-| Free instance hours used this month (read from Render) | |
+| Free instance hours used this month (read from Render) | November: exhausted on 28 Nov; production suspended until 1 Dec |
 | Cold-start time of production after an idle gap (measured) | |
 | Moved to a paid instance on | |
