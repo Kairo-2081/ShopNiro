@@ -359,6 +359,35 @@ test('sign-in and sign-up dialogs have no critical or serious axe violations in 
   }
 });
 
+// axe accepts a placeholder as a field's name, but placeholders vanish once someone types and many screen readers skip
+// them. Every visible field in these dialogs needs a real label: a linked <label>, aria-label or aria-labelledby.
+const unlabelledFields = (dialog: import('@playwright/test').Locator) => dialog.evaluate((root) =>
+  Array.from(root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea'))
+    .filter((field) => field.type !== 'hidden' && field.getClientRects().length > 0)
+    .filter((field) => !(field.labels?.length) && !field.getAttribute('aria-label')?.trim() && !field.getAttribute('aria-labelledby'))
+    .map((field) => field.outerHTML.slice(0, 160)));
+
+test('sign-in and create-account fields have real labels', async ({ browser, baseURL }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'The dialog sweep runs once per CI workflow.');
+  const context = await browser.newContext({ baseURL, storageState: guestStorageState });
+  const page = await context.newPage();
+  try {
+    await blockNonLocalTraffic(page);
+    await page.goto('/');
+    await page.getByRole('button', { name: /Sign in|Log in|Login/i }).first().click();
+    const login = page.getByRole('dialog', { name: 'Marketplace Login' });
+    await expect(login).toBeVisible();
+    expect(await unlabelledFields(login), 'Sign-in tab').toEqual([]);
+
+    await page.getByRole('button', { name: caseInsensitiveName('Create account'), exact: true }).click();
+    const createAccount = page.getByRole('dialog', { name: caseInsensitiveName('Create an account') });
+    await expect(createAccount).toBeVisible();
+    expect(await unlabelledFields(createAccount), 'Create-account tab').toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+
 const scanBothThemes = async (page: import('@playwright/test').Page, label: string) => {
   // Contrast is read from computed colours. Freeze transitions so a scan never catches a colour half way between themes,
   // including on page content behind the open dialog.

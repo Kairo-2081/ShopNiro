@@ -103,6 +103,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const submissionInProgressRef = React.useRef(false);
   const idempotencyRequestRef = React.useRef<{ fingerprint: string; key: string } | null>(null);
   const dialogRef = useFocusTrap<HTMLDivElement>(isOpen);
+  const orderPlacedHeadingRef = React.useRef<HTMLHeadingElement>(null);
+  // The form that held focus is gone once the order exists; without this, focus falls to the page and a screen reader
+  // says nothing.
+  React.useEffect(() => {
+    if (createdOrder) orderPlacedHeadingRef.current?.focus();
+  }, [createdOrder]);
 
   React.useEffect(() => {
     if (!isOpen) return;
@@ -394,7 +400,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div className="success-burst mx-auto grid h-14 w-14 place-items-center rounded-full border border-success-200 bg-success-100 text-success-700 dark:border-success-800 dark:bg-success-950/60 dark:text-success-300">
                   <CheckCircle2 aria-hidden="true" className="h-7 w-7" />
                 </div>
-                <h3 className="mt-4 text-2xl font-bold text-surface-900 dark:text-white">{t('orderPlaced')}</h3>
+                <h3 ref={orderPlacedHeadingRef} tabIndex={-1} className="mt-4 text-2xl font-bold text-surface-900 outline-none dark:text-white">{t('orderPlaced')}</h3>
                 <p className="mt-2 text-sm text-surface-600 dark:text-surface-300">
                   {createdOrder.Payment_Status === 'paid' ? t('paymentConfirmed') : t('payCourierOnArrival')}
                 </p>
@@ -602,7 +608,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <div className="w-9 h-9 rounded-xl bg-[#F7941D] text-white font-black text-sm flex items-center justify-center shadow-xs">
+                          <div className="w-9 h-9 rounded-xl bg-[#F7941D] text-surface-950 font-black text-sm flex items-center justify-center shadow-xs">
                             না
                           </div>
                           <div className="min-w-0">
@@ -848,7 +854,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       paymentMethod === 'bkash'
                         ? 'bg-[#E2136E] hover:bg-[#c20f5e] shadow-[#E2136E]/30'
                         : paymentMethod === 'nagad'
-                        ? 'bg-[#F7941D] hover:bg-[#df8213] shadow-[#F7941D]/30'
+                        ? 'bg-[#F7941D] hover:bg-[#df8213] shadow-[#F7941D]/30 text-surface-950!'
                         : paymentMethod === 'rocket'
                         ? 'bg-[#8C3494] hover:bg-[#77287e] shadow-[#8C3494]/30'
                         : paymentMethod === 'cash_on_delivery'

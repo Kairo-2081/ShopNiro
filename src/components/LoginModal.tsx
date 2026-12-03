@@ -267,14 +267,14 @@ export const LoginModal: React.FC<LoginModalProps> = ({
         {/* Body content */}
         <div className="p-6 overflow-y-auto space-y-4 text-xs flex-1">
           {localizedNoticeMessage && !error && (
-            <div className="p-3 bg-warning-50 dark:bg-warning-950/40 border border-warning-200 dark:border-warning-800 text-warning-800 dark:text-warning-200 rounded-2xl flex items-start gap-2.5">
+            <div role="status" className="p-3 bg-warning-50 dark:bg-warning-950/40 border border-warning-200 dark:border-warning-800 text-warning-800 dark:text-warning-200 rounded-2xl flex items-start gap-2.5">
               <ShieldAlert className="w-4 h-4 shrink-0 text-warning-600 dark:text-warning-400 mt-0.5" />
               <span className="font-medium">{localizedNoticeMessage}</span>
             </div>
           )}
 
           {localizedError && (
-            <div className="p-3 bg-danger-50 dark:bg-danger-950/50 border border-danger-200 dark:border-danger-900 text-danger-700 dark:text-danger-300 rounded-2xl flex items-start gap-2.5">
+            <div role="alert" className="p-3 bg-danger-50 dark:bg-danger-950/50 border border-danger-200 dark:border-danger-900 text-danger-700 dark:text-danger-300 rounded-2xl flex items-start gap-2.5">
               <ShieldAlert className="w-4 h-4 shrink-0 text-danger-600 dark:text-danger-400 mt-0.5" />
               <div className="space-y-1">
                 <span className="font-semibold block">{localizedError}</span>
@@ -380,12 +380,14 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <form onSubmit={handleLoginSubmit} className="space-y-4">
               {/* Username or Email */}
               <div>
-                <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
+                <label htmlFor="login-identifier" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
                   {t('usernameOrEmail')} *
                 </label>
                 <div className="relative">
                   <input
+                    id="login-identifier"
                     type="text"
+                    autoComplete="username"
                     required
                     autoFocus
                     placeholder={t('enterUsernameOrEmail')}
@@ -399,12 +401,14 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 
               {/* Password */}
               <div>
-                <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
+                <label htmlFor="login-password" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
                   {t('passwordLabel')} *
                 </label>
                 <div className="relative">
                   <input
+                    id="login-password"
                     type={showLoginPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
                     required
                     placeholder={t('enterAccountPassword')}
                     value={loginPassword}
@@ -521,11 +525,12 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
+                <label htmlFor="register-identifier" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
                   {t('usernameOrEmail')}
                 </label>
                 <div className="relative">
                   <input
+                    id="register-identifier"
                     type="text"
                     required
                     autoComplete="username"
@@ -538,11 +543,12 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                 </div>
               </div>
               <div>
-                <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
+                <label htmlFor="register-password" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
                   {t('passwordLabel')}
                 </label>
                 <div className="relative">
                   <input
+                    id="register-password"
                     type={showRegPassword ? 'text' : 'password'}
                     required
                     minLength={8}

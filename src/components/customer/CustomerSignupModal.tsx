@@ -125,9 +125,9 @@ export const CustomerSignupModal: React.FC<CustomerSignupModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('username')} *</label>
+              <label htmlFor="customer-signup-username" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('username')} *</label>
               <div className="relative">
-                <input
+                <input id="customer-signup-username"
                   type="text"
                   required
                   placeholder={t('usernamePlaceholder')}
@@ -140,8 +140,8 @@ export const CustomerSignupModal: React.FC<CustomerSignupModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('fullName')} *</label>
-              <input
+              <label htmlFor="customer-signup-full-name" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('fullName')} *</label>
+              <input id="customer-signup-full-name"
                 type="text"
                 required
                 placeholder={t('fullNamePlaceholder')}
@@ -154,9 +154,9 @@ export const CustomerSignupModal: React.FC<CustomerSignupModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('emailAddress')} *</label>
+              <label htmlFor="customer-signup-email-address" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('emailAddress')} *</label>
               <div className="relative">
-                <input
+                <input id="customer-signup-email-address"
                   type="email"
                   required
                   placeholder={t('emailPlaceholder')}
@@ -169,9 +169,9 @@ export const CustomerSignupModal: React.FC<CustomerSignupModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('passwordLabel')} *</label>
+              <label htmlFor="customer-signup-password" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('passwordLabel')} *</label>
               <div className="relative">
-                <input
+                <input id="customer-signup-password"
                   type={showPassword ? 'text' : 'password'}
                   required
                   placeholder={t('setAccountPassword')}
@@ -194,9 +194,9 @@ export const CustomerSignupModal: React.FC<CustomerSignupModalProps> = ({
           </div>
 
           <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('phoneNumber')} *</label>
+              <label htmlFor="customer-signup-phone-number" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('phoneNumber')} *</label>
             <div className="relative">
-              <input
+              <input id="customer-signup-phone-number"
                 type="tel"
                 required
                 placeholder={t('phoneNumberPlaceholder')}
@@ -225,8 +225,8 @@ export const CustomerSignupModal: React.FC<CustomerSignupModalProps> = ({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-surface-600 dark:text-surface-400 mb-1">{t('houseAptSuite')}</label>
-                <input
+                <label htmlFor="customer-signup-house-apt-suite" className="block text-surface-600 dark:text-surface-400 mb-1">{t('houseAptSuite')}</label>
+                <input id="customer-signup-house-apt-suite"
                   type="text"
                   placeholder={t('apartmentPlaceholder')}
                   value={address.House_Name}
@@ -235,8 +235,8 @@ export const CustomerSignupModal: React.FC<CustomerSignupModalProps> = ({
                 />
               </div>
               <div>
-                  <label className="block text-surface-600 dark:text-surface-400 mb-1">{t('streetAddress')} *</label>
-                <input
+                  <label htmlFor="customer-signup-street-address" className="block text-surface-600 dark:text-surface-400 mb-1">{t('streetAddress')} *</label>
+                <input id="customer-signup-street-address"
                   type="text"
                     required
                   placeholder={t('streetExample')}
@@ -246,8 +246,8 @@ export const CustomerSignupModal: React.FC<CustomerSignupModalProps> = ({
                 />
               </div>
               <div>
-                  <label className="block text-surface-600 dark:text-surface-400 mb-1">{t('city')} *</label>
-                <input
+                  <label htmlFor="customer-signup-city" className="block text-surface-600 dark:text-surface-400 mb-1">{t('city')} *</label>
+                <input id="customer-signup-city"
                   type="text"
                     required
                   placeholder={t('cityExample')}
@@ -257,8 +257,8 @@ export const CustomerSignupModal: React.FC<CustomerSignupModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-surface-600 dark:text-surface-400 mb-1">{t('postalCodeLabel')}</label>
-                <input
+                <label htmlFor="customer-signup-postal-code" className="block text-surface-600 dark:text-surface-400 mb-1">{t('postalCodeLabel')}</label>
+                <input id="customer-signup-postal-code"
                   type="text"
                   placeholder="e.g. 1207"
                   value={address.Postal_Code}
