@@ -213,7 +213,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             title={product.Sizes?.length ? t('chooseSize') : t('addToCart')}
             disabled={isOutOfStock || isDeactivated}
             onClick={handleAddClick}
-            aria-label={justAdded ? t('added') : product.Sizes?.length ? t('chooseSize') : t('addToCart')}
+            aria-label={`${justAdded ? t('added') : product.Sizes?.length ? t('chooseSize') : t('addToCart')}: ${product.Name}`}
             className={`luxury-control h-10 min-h-0 w-10 shrink-0 cursor-pointer rounded-full p-0 text-xs ${
               isOutOfStock || isDeactivated
                 ? 'bg-surface-100 dark:bg-[#181F2A] text-surface-500 dark:text-surface-600 cursor-not-allowed'
