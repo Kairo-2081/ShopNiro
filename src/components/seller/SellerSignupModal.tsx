@@ -211,9 +211,9 @@ export const SellerSignupModal: React.FC<SellerSignupModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('username')} *</label>
+              <label htmlFor="seller-signup-username" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('username')} *</label>
               <div className="relative">
-                <input
+                <input id="seller-signup-username"
                   type="text"
                   required
                   placeholder="e.g. apex_audio"
@@ -226,8 +226,8 @@ export const SellerSignupModal: React.FC<SellerSignupModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('businessBrandName')} *</label>
-              <input
+              <label htmlFor="seller-signup-business-brand-name" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('businessBrandName')} *</label>
+              <input id="seller-signup-business-brand-name"
                 type="text"
                 required
                 placeholder="e.g. Apex Audio Labs"
@@ -240,9 +240,9 @@ export const SellerSignupModal: React.FC<SellerSignupModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('officialEmail')} *</label>
+              <label htmlFor="seller-signup-official-email" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('officialEmail')} *</label>
               <div className="relative">
-                <input
+                <input id="seller-signup-official-email"
                   type="email"
                   required
                   placeholder="contact@brand.com"
@@ -255,9 +255,9 @@ export const SellerSignupModal: React.FC<SellerSignupModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('accountPassword')} {oauthProvider ? `(${t('optionalText')})` : '*'}</label>
+              <label htmlFor="seller-signup-account-password" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('accountPassword')} {oauthProvider ? `(${t('optionalText')})` : '*'}</label>
               <div className="relative">
-                <input
+                <input id="seller-signup-account-password"
                   type={showPassword ? 'text' : 'password'}
                   required={!oauthProvider}
                   placeholder={oauthProvider ? t('optionalWhenSocial') : t('setSellerPassword')}
@@ -281,9 +281,9 @@ export const SellerSignupModal: React.FC<SellerSignupModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('phoneNumber')} *</label>
+              <label htmlFor="seller-signup-phone-number" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('phoneNumber')} *</label>
               <div className="relative">
-                <input
+                <input id="seller-signup-phone-number"
                   type="tel"
                   required
                   placeholder="+880 1XXX-XXXXXX"
@@ -296,9 +296,9 @@ export const SellerSignupModal: React.FC<SellerSignupModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('logoUrl')}</label>
+              <label htmlFor="seller-signup-logo-url" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">{t('logoUrl')}</label>
               <div className="relative">
-                <input
+                <input id="seller-signup-logo-url"
                   type="url"
                   placeholder="https://..."
                   value={logo}
@@ -312,31 +312,31 @@ export const SellerSignupModal: React.FC<SellerSignupModalProps> = ({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-semibold text-surface-700 dark:text-surface-300">{t('payoutMethod')} *</label>
-              <select required value={payoutMethod} onChange={(event) => setPayoutMethod(event.target.value as 'bkash' | 'bank' | '')} className="w-full rounded-xl border border-surface-200 bg-surface-50 p-2.5 text-surface-900 focus:ring-2 focus:ring-success-500 dark:border-surface-700 dark:bg-[#181F2A] dark:text-white">
+              <label htmlFor="seller-signup-payout-method" className="mb-1 block font-semibold text-surface-700 dark:text-surface-300">{t('payoutMethod')} *</label>
+              <select id="seller-signup-payout-method" required value={payoutMethod} onChange={(event) => setPayoutMethod(event.target.value as 'bkash' | 'bank' | '')} className="w-full rounded-xl border border-surface-200 bg-surface-50 p-2.5 text-surface-900 focus:ring-2 focus:ring-success-500 dark:border-surface-700 dark:bg-[#181F2A] dark:text-white">
                 <option value="">{t('chooseMethod')}</option>
                 <option value="bkash">bKash</option>
                 <option value="bank">{t('bankAccount')}</option>
               </select>
             </div>
             <div>
-              <label className="mb-1 block font-semibold text-surface-700 dark:text-surface-300">{t('payoutAccount')} *</label>
-              <input required minLength={6} maxLength={100} value={payoutAccount} onChange={(event) => setPayoutAccount(event.target.value)} placeholder={t('accountNumberPlaceholder')} className="w-full rounded-xl border border-surface-200 bg-surface-50 p-2.5 text-surface-900 focus:ring-2 focus:ring-success-500 dark:border-surface-700 dark:bg-[#181F2A] dark:text-white" />
+              <label htmlFor="seller-signup-payout-account" className="mb-1 block font-semibold text-surface-700 dark:text-surface-300">{t('payoutAccount')} *</label>
+              <input id="seller-signup-payout-account" required minLength={6} maxLength={100} value={payoutAccount} onChange={(event) => setPayoutAccount(event.target.value)} placeholder={t('accountNumberPlaceholder')} className="w-full rounded-xl border border-surface-200 bg-surface-50 p-2.5 text-surface-900 focus:ring-2 focus:ring-success-500 dark:border-surface-700 dark:bg-[#181F2A] dark:text-white" />
             </div>
             <div>
-              <label className="mb-1 block font-semibold text-surface-700 dark:text-surface-300">{t('businessRegNumber')}</label>
-              <input maxLength={100} value={businessRegistrationNumber} onChange={(event) => setBusinessRegistrationNumber(event.target.value)} placeholder={t('ifApplicablePlaceholder')} className="w-full rounded-xl border border-surface-200 bg-surface-50 p-2.5 text-surface-900 focus:ring-2 focus:ring-success-500 dark:border-surface-700 dark:bg-[#181F2A] dark:text-white" />
+              <label htmlFor="seller-signup-business-reg-number" className="mb-1 block font-semibold text-surface-700 dark:text-surface-300">{t('businessRegNumber')}</label>
+              <input id="seller-signup-business-reg-number" maxLength={100} value={businessRegistrationNumber} onChange={(event) => setBusinessRegistrationNumber(event.target.value)} placeholder={t('ifApplicablePlaceholder')} className="w-full rounded-xl border border-surface-200 bg-surface-50 p-2.5 text-surface-900 focus:ring-2 focus:ring-success-500 dark:border-surface-700 dark:bg-[#181F2A] dark:text-white" />
             </div>
             <div>
-              <label className="mb-1 block font-semibold text-surface-700 dark:text-surface-300">{t('govIdDoc')} *</label>
-              <input required type="file" accept="application/pdf,image/jpeg,image/png" onChange={(event) => void handleIdentityDocumentChange(event)} className="w-full text-xs text-surface-600 file:mr-2 file:rounded-lg file:border-0 file:bg-success-100 file:px-3 file:py-2 file:font-semibold file:text-success-800 dark:text-surface-300 dark:file:bg-success-950 dark:file:text-success-200" />
+              <label htmlFor="seller-signup-gov-id-doc" className="mb-1 block font-semibold text-surface-700 dark:text-surface-300">{t('govIdDoc')} *</label>
+              <input id="seller-signup-gov-id-doc" required type="file" accept="application/pdf,image/jpeg,image/png" onChange={(event) => void handleIdentityDocumentChange(event)} className="w-full text-xs text-surface-600 file:mr-2 file:rounded-lg file:border-0 file:bg-success-100 file:px-3 file:py-2 file:font-semibold file:text-success-800 dark:text-surface-300 dark:file:bg-success-950 dark:file:text-success-200" />
               {identityDocumentFileName && <p className="mt-1 text-micro text-success-700 dark:text-success-300">{identityDocumentFileName}</p>}
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between gap-3 mb-1">
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold">{t('brandStoryDescription')}</label>
+              <label htmlFor="seller-signup-brand-story-description" className="block text-surface-700 dark:text-surface-300 font-semibold">{t('brandStoryDescription')}</label>
               <button
                 type="button"
                 onClick={handleGenerateDescription}
@@ -347,7 +347,7 @@ export const SellerSignupModal: React.FC<SellerSignupModalProps> = ({
                 {isGeneratingDescription ? t('drafting') : t('generateWithAi')}
               </button>
             </div>
-            <textarea
+            <textarea id="seller-signup-brand-story-description"
               rows={2}
               placeholder={t('brandDescriptionPlaceholder')}
               value={description}
@@ -364,8 +364,8 @@ export const SellerSignupModal: React.FC<SellerSignupModalProps> = ({
             <h4 className="font-semibold text-surface-900 dark:text-white mb-2 flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-success-500" /> {t('businessHqAddress')}
             </h4>
-            <div className="mb-3">
-              <label className="block text-surface-600 dark:text-surface-400 mb-1">{t('locationLabel')} *</label>
+            <div className="mb-3" role="group" aria-labelledby="seller-signup-location">
+              <p id="seller-signup-location" className="block text-surface-600 dark:text-surface-400 mb-1">{t('locationLabel')} *</p>
               <AccountLocationPicker
                 onAddressSelected={(selectedAddress) => {
                   setHasSelectedLocation(Boolean(selectedAddress));
@@ -377,8 +377,8 @@ export const SellerSignupModal: React.FC<SellerSignupModalProps> = ({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-surface-600 dark:text-surface-400 mb-1">{t('houseSuiteBuilding')}</label>
-                <input
+                <label htmlFor="seller-signup-house-suite-building" className="block text-surface-600 dark:text-surface-400 mb-1">{t('houseSuiteBuilding')}</label>
+                <input id="seller-signup-house-suite-building"
                   type="text"
                   placeholder="e.g. Suite 400"
                   value={address.House_Name}
@@ -387,8 +387,8 @@ export const SellerSignupModal: React.FC<SellerSignupModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-surface-600 dark:text-surface-400 mb-1">{t('streetAddress')} *</label>
-                <input
+                <label htmlFor="seller-signup-street-address" className="block text-surface-600 dark:text-surface-400 mb-1">{t('streetAddress')} *</label>
+                <input id="seller-signup-street-address"
                   type="text"
                   required
                   placeholder="e.g. 88 Innovation Way"
@@ -398,8 +398,8 @@ export const SellerSignupModal: React.FC<SellerSignupModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-surface-600 dark:text-surface-400 mb-1">{t('city')} *</label>
-                <input
+                <label htmlFor="seller-signup-city" className="block text-surface-600 dark:text-surface-400 mb-1">{t('city')} *</label>
+                <input id="seller-signup-city"
                   type="text"
                   required
                   placeholder="e.g. Austin"
@@ -409,8 +409,8 @@ export const SellerSignupModal: React.FC<SellerSignupModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-surface-600 dark:text-surface-400 mb-1">{t('postalCodeLabel')}</label>
-                <input
+                <label htmlFor="seller-signup-postal-code" className="block text-surface-600 dark:text-surface-400 mb-1">{t('postalCodeLabel')}</label>
+                <input id="seller-signup-postal-code"
                   type="text"
                   placeholder="e.g. 78701"
                   value={address.Postal_Code}

@@ -471,12 +471,13 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <form onSubmit={handleRegisterSubmit} className="space-y-3.5">
               {/* Role Picker */}
               <div>
-                <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1.5">
+                <p id="register-account-type" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1.5">
                   {t('chooseAccountType')} *
-                </label>
-                <div className="grid grid-cols-3 gap-2">
+                </p>
+                <div role="group" aria-labelledby="register-account-type" className="grid grid-cols-3 gap-2">
                   <button
                     type="button"
+                    aria-pressed={registerRole === 'customer'}
                     onClick={() => setRegisterRole('customer')}
                     className={`p-2.5 rounded-2xl border text-left flex items-center gap-2.5 cursor-pointer transition-all ${
                       registerRole === 'customer'
@@ -493,6 +494,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 
                   <button
                     type="button"
+                    aria-pressed={registerRole === 'seller'}
                     onClick={() => setRegisterRole('seller')}
                     className={`p-2.5 rounded-2xl border text-left flex items-center gap-2.5 cursor-pointer transition-all ${
                       registerRole === 'seller'
@@ -508,6 +510,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   </button>
                   <button
                     type="button"
+                    aria-pressed={registerRole === 'rider'}
                     onClick={() => setRegisterRole('rider')}
                     className={`p-2.5 rounded-2xl border text-left flex items-center gap-2.5 cursor-pointer transition-all ${
                       registerRole === 'rider'

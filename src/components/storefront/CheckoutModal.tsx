@@ -560,7 +560,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <button
                       type="button"
                       aria-pressed={paymentMethod === 'bkash'}
-                      aria-label={t('selectPaymentMethod', { method: 'bKash' })}
                       onClick={() => setPaymentMethod('bkash')}
                       className={`w-full text-left p-4 rounded-2xl border-2 transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between ${
                         paymentMethod === 'bkash'
@@ -570,7 +569,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <div className="w-9 h-9 rounded-xl bg-[#E2136E] text-white font-black text-sm flex items-center justify-center shadow-xs">
+                          <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-[#E2136E] text-white font-black text-sm flex items-center justify-center shadow-xs">
                             ব
                           </div>
                           <div className="min-w-0">
@@ -598,7 +597,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <button
                       type="button"
                       aria-pressed={paymentMethod === 'nagad'}
-                      aria-label={t('selectPaymentMethod', { method: 'Nagad' })}
                       onClick={() => setPaymentMethod('nagad')}
                       className={`w-full text-left p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                         paymentMethod === 'nagad'
@@ -608,7 +606,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <div className="w-9 h-9 rounded-xl bg-[#F7941D] text-surface-950 font-black text-sm flex items-center justify-center shadow-xs">
+                          <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-[#F7941D] text-surface-950 font-black text-sm flex items-center justify-center shadow-xs">
                             না
                           </div>
                           <div className="min-w-0">
@@ -632,7 +630,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <button
                       type="button"
                       aria-pressed={paymentMethod === 'rocket'}
-                      aria-label={t('selectPaymentMethod', { method: 'Rocket' })}
                       onClick={() => setPaymentMethod('rocket')}
                       className={`w-full text-left p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                         paymentMethod === 'rocket'
@@ -641,7 +638,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-[#8C3494] text-white font-black text-xs flex items-center justify-center shadow-xs">
+                        <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-[#8C3494] text-white font-black text-xs flex items-center justify-center shadow-xs">
                           DBBL
                         </div>
                         <div className="min-w-0">
@@ -664,7 +661,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <button
                       type="button"
                       aria-pressed={paymentMethod === 'visa_mastercard'}
-                      aria-label={t('selectPaymentMethod', { method: t('cardsNetBanking') })}
                       onClick={() => setPaymentMethod('visa_mastercard')}
                       className={`w-full text-left p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                         paymentMethod === 'visa_mastercard'
@@ -673,7 +669,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-[#a99b72] text-white flex items-center justify-center shadow-xs">
+                        <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-[#a99b72] text-white flex items-center justify-center shadow-xs">
                           <CreditCard className="w-4 h-4" />
                         </div>
                         <div>
@@ -698,7 +694,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <button
                       type="button"
                       aria-pressed={paymentMethod === 'cash_on_delivery'}
-                      aria-label={t('selectPaymentMethod', { method: t('cashOnDeliveryCod') })}
                       onClick={() => setPaymentMethod('cash_on_delivery')}
                       className={`sm:col-span-2 w-full text-left p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-wrap items-center justify-between gap-3 ${
                         paymentMethod === 'cash_on_delivery'
@@ -707,7 +702,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-success-600 text-white flex items-center justify-center shadow-xs">
+                        <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-success-600 text-white flex items-center justify-center shadow-xs">
                           <Banknote className="w-4 h-4" />
                         </div>
                         <div className="min-w-0">

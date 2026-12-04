@@ -212,8 +212,8 @@ export const CustomerSignupModal: React.FC<CustomerSignupModalProps> = ({
             <h4 className="font-semibold text-surface-900 dark:text-white mb-2 flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-brand-500" /> {t('shippingDeliveryAddress')}
             </h4>
-            <div className="mb-3">
-              <label className="block text-surface-600 dark:text-surface-400 mb-1">{t('location')} *</label>
+            <div className="mb-3" role="group" aria-labelledby="customer-signup-location">
+              <p id="customer-signup-location" className="block text-surface-600 dark:text-surface-400 mb-1">{t('location')} *</p>
               <AccountLocationPicker
                 onAddressSelected={(selectedAddress) => {
                   setHasSelectedLocation(Boolean(selectedAddress));

@@ -354,6 +354,7 @@ export const CustomerOrders: React.FC<CustomerOrdersProps> = ({
             type="text"
             value={searchTracking}
             onChange={(e) => setSearchTracking(e.target.value)}
+            aria-label={t('trackingPlaceholder')}
             placeholder={t('trackingPlaceholder')}
             className="w-full pl-9 pr-3 py-2 bg-surface-50 dark:bg-[#181F2A] border border-surface-200 dark:border-surface-700 rounded-full text-xs text-surface-900 dark:text-white placeholder-surface-400 dark:placeholder-surface-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
           />
