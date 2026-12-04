@@ -473,10 +473,10 @@ export const LiveProductTrackingMap: React.FC<LiveProductTrackingMapProps> = ({
           {/* Order Search / Quick Switcher */}
           {orders.length > 1 && (
             <div className="space-y-1.5">
-              <label className="text-micro font-bold uppercase tracking-wider text-surface-500 dark:text-surface-400 block">
+              <label htmlFor="tracking-select-order-to-track" className="text-micro font-bold uppercase tracking-wider text-surface-500 dark:text-surface-400 block">
                 {t('selectOrderToTrack')}
               </label>
-              <select
+              <select id="tracking-select-order-to-track"
                 value={activeOrder.Order_ID}
                 onChange={(e) => {
                   setSelectedOrderId(e.target.value);

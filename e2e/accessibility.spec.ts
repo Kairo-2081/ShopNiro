@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { AUTH } from './global-setup.ts';
 import { E2E } from './seed.ts';
-import { blockNonLocalTraffic, caseInsensitiveName, clearCartAndOrders, openCheckout, openStorefront, seedCart } from './helpers.ts';
+import { addToCart, blockNonLocalTraffic, caseInsensitiveName, clearCartAndOrders, openCheckout, openStorefront, seedCart, withDb } from './helpers.ts';
 
 test.describe.configure({ retries: 0 });
 
@@ -215,6 +215,7 @@ test('role pages expose every visible control to keyboard navigation', async ({ 
   test.setTimeout(1_500_000);
   test.skip(testInfo.project.name !== 'desktop', 'The complete role-page keyboard sweep runs once per CI workflow.');
 
+  const unlabelled: string[] = [];
   for (const { role, home, pages } of rolePages) {
     const context = await browser.newContext({ baseURL, storageState: AUTH[role] });
     const page = await context.newPage();
@@ -224,15 +225,19 @@ test('role pages expose every visible control to keyboard navigation', async ({ 
       const navigation = page.getByRole('navigation', { name: 'Workspace navigation' });
       await expect(navigation.getByRole('button', { name: caseInsensitiveName(home) })).toBeVisible();
       await assertKeyboardReachability(page, `${role} home`);
+      unlabelled.push(...(await unlabelledFields(page.locator('body'))).map((field) => `${role} home: ${field}`));
 
       for (const label of pages) {
         await navigation.getByRole('button', { name: caseInsensitiveName(label) }).click();
         await assertKeyboardReachability(page, `${role} ${label}`);
+        unlabelled.push(...(await unlabelledFields(page.locator('body'))).map((field) => `${role} ${label}: ${field}`));
       }
     } finally {
       await context.close();
     }
   }
+  // Fields need a real label, not just a placeholder: see unlabelledFields.
+  expect([...new Set(unlabelled)], 'Role page fields without a real label').toEqual([]);
 });
 
 test('mobile navigation drawer closes with Escape and returns focus to its trigger', async ({ browser, baseURL }, testInfo) => {
@@ -385,6 +390,45 @@ test('sign-in and create-account fields have real labels', async ({ browser, bas
     expect(await unlabelledFields(createAccount), 'Create-account tab').toEqual([]);
   } finally {
     await context.close();
+  }
+});
+
+test('seller product form fields have real labels', async ({ browser, baseURL }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'The dialog sweep runs once per CI workflow.');
+  // Only an approved seller can open the product form. The test seller is pending, so approve it for this test only.
+  const setStatus = (status: string) => withDb((client) => client.query('UPDATE sellers SET status = $1 WHERE id = $2', [status, E2E.newSeller.id]));
+  const previous = await withDb(async (client) => (await client.query<{ status: string }>('SELECT status FROM sellers WHERE id = $1', [E2E.newSeller.id])).rows[0].status);
+  await setStatus('approved');
+  const context = await browser.newContext({ baseURL, storageState: AUTH.seller });
+  const page = await context.newPage();
+  try {
+    await blockNonLocalTraffic(page);
+    await page.goto('/');
+    await page.getByRole('button', { name: /Add (your first|new) product/i }).first().click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    expect(await unlabelledFields(dialog), 'Seller product form').toEqual([]);
+  } finally {
+    await context.close();
+    await setStatus(previous);
+  }
+});
+
+test('adding to the cart is announced inside the cart drawer', async ({ browser, baseURL }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'The dialog sweep runs once per CI workflow.');
+  await clearCartAndOrders();
+  const context = await browser.newContext({ baseURL, storageState: AUTH.customer });
+  const page = await context.newPage();
+  try {
+    await blockNonLocalTraffic(page);
+    await openStorefront(page);
+    await addToCart(page, E2E.products.blanket.id);
+    // The drawer is modal, so the message must be inside it to be heard.
+    const drawer = page.getByRole('dialog', { name: caseInsensitiveName('Your Cart') });
+    await expect(drawer.getByRole('status').filter({ hasText: 'added to your cart' })).toHaveText(`${E2E.products.blanket.name} added to your cart`);
+  } finally {
+    await context.close();
+    await clearCartAndOrders();
   }
 });
 
