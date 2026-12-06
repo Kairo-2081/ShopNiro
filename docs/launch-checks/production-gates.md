@@ -4,16 +4,16 @@ Status: **not done.** These are repository and host settings. Nothing in code ca
 with could not read or change the `production` environment, so the current state is unverified. Do the steps, then record
 the result in [the status table](README.md).
 
-## Progress (checked 4 Dec 2026)
+## Progress (checked 6 Dec 2026)
 
 | Step | State | Evidence |
 | --- | --- | --- |
 | 2. `production` branch | Done | Branch exists; CI push runs on it pass. |
 | 3. Deployment branches limited to `production` | Done | A migrate run started from `main` on 29 Nov was refused: "Branch main is not allowed to deploy to production due to environment protection rules". |
 | 3. Required reviewer | Not verified | The Environments API is not readable from the tooling used for this check. Confirm in **Settings, Environments, production**. |
-| 4. Render production service on the `production` branch | **Not done** | Render shows the production service still on branch `main` with autodeploy on every commit. Turn autodeploy off and set the branch before the next deploy. |
+| 4. Render production service on the `production` branch | **Not done** | Rechecked 6 Dec: Render still shows the production service on branch `main`, deploying every commit automatically, on the free plan. Turn autodeploy off and set the branch before the next deploy. |
 | 6. `EXPECTED_DATABASE_REF` in production | Done | The production `status` run on 29 Nov passed "Database target check". |
-| 6. `EXPECTED_DATABASE_REF` in staging | Not verified | No staging migrate run since. |
+| 6. `EXPECTED_DATABASE_REF` in staging | **Blocked** | A staging `status` run on 4 Dec could not connect: the pooler reported the staging project's tenant as not found. Supabase lists the staging project as inactive (paused), still so on 6 Dec. Restore it in the Supabase dashboard, then rerun **migrate** on the `staging` ref with mode `status`. |
 
 ## Why each one matters
 
@@ -101,3 +101,8 @@ right, only that the secret points at the project you expect.
 - A production dispatch waited for approval.
 - The Render service tracks `production`.
 - `EXPECTED_DATABASE_REF` is set in both Environments and the guard has been seen to pass and to refuse.
+
+## Staging is paused
+
+Supabase pauses a free project after a period without activity. While staging is paused, nothing that runs on staging can be checked: the staging migrate and deploy runs, the real-device and screen-reader checks, and every drill in the drill record. Restoring it takes a few minutes in the dashboard and keeps the data. A paused project's connection fails with "tenant/user ... not found" from the pooler rather than a clear "paused" error, so check the project's status first when a staging run fails to connect.
+
