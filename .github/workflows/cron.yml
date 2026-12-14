@@ -34,9 +34,18 @@ jobs:
           APP_URL: ${{ secrets.APP_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
+          set -uo pipefail
           if [[ -z "$APP_URL" || -z "$CRON_SECRET" ]]; then
-            echo "APP_URL and CRON_SECRET repository secrets must be configured."
+            echo "::error::APP_URL and CRON_SECRET repository secrets must be configured."
             exit 1
           fi
-          curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/cron/expire-orders"
-          curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/cron/refunds"
+          # Run every job even when an earlier one fails, then fail the run if any did. The step's shell stops at the
+          # first failing command, so before this a failed order expiry also skipped the refunds call.
+          failed=0
+          for job in expire-orders refunds; do
+            if ! curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/cron/$job"; then
+              echo "::error::Scheduled job $job failed. See docs/runbooks/scheduled-jobs-failing.md."
+              failed=1
+            fi
+          done
+          exit "$failed"
