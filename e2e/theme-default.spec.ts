@@ -12,12 +12,31 @@ test('a first-time visitor sees the light theme', async ({ page }) => {
   await page.waitForLoadState('networkidle').catch(() => undefined);
   await expect(page.locator('html')).not.toHaveClass(/dark/);
   await expect(page.getByRole('button', { name: 'Switch to dark mode' }).first()).toBeVisible();
-  expect(await page.evaluate(() => localStorage.getItem('marketpulse_theme'))).toBe('light');
+  // Nothing is saved until the visitor presses the theme button, so a later change of default still reaches them.
+  expect(await page.evaluate(() => localStorage.getItem('shopniro_theme'))).toBeNull();
+});
+
+test('a dark theme saved by the old key, before light became the default, no longer forces dark', async ({ page }) => {
+  await blockNonLocalTraffic(page);
+  await page.addInitScript(() => localStorage.setItem('marketpulse_theme', 'dark'));
+  await page.goto('/');
+  await page.waitForLoadState('networkidle').catch(() => undefined);
+  await expect(page.locator('html')).not.toHaveClass(/dark/);
+});
+
+test('pressing the theme button is remembered across a reload', async ({ page }) => {
+  await blockNonLocalTraffic(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Switch to dark mode' }).first().click();
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  expect(await page.evaluate(() => localStorage.getItem('shopniro_theme'))).toBe('dark');
+  await page.reload();
+  await expect(page.locator('html')).toHaveClass(/dark/);
 });
 
 test('a saved dark choice is honoured, and is already applied before the app starts', async ({ page }) => {
   await blockNonLocalTraffic(page);
-  await page.addInitScript(() => localStorage.setItem('marketpulse_theme', 'dark'));
+  await page.addInitScript(() => localStorage.setItem('shopniro_theme', 'dark'));
   // The class comes from /theme-init.js, which runs before the app bundle; stop the bundle and it must still be there.
   await page.route(/\/(assets\/index-|src\/main\.tsx)/, (route) => route.abort());
   await page.goto('/', { waitUntil: 'domcontentloaded' });
