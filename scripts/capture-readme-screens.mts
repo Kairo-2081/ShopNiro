@@ -136,7 +136,7 @@ async function sampleHistory() {
 
 async function open(browser: Browser, role: keyof typeof AUTH, viewport = DESKTOP): Promise<Page> {
   const context = await browser.newContext({ storageState: AUTH[role], viewport, deviceScaleFactor: 1, colorScheme: THEME });
-  await context.addInitScript((theme) => window.localStorage.setItem('marketpulse_theme', theme), THEME);
+  await context.addInitScript((theme) => window.localStorage.setItem('shopniro_theme', theme), THEME);
   const page = await context.newPage();
   await page.goto(BASE + '/');
   await page.waitForLoadState('networkidle').catch(() => undefined);
@@ -325,7 +325,7 @@ try {
   {
     const context = await browser.newContext({ viewport: DESKTOP, deviceScaleFactor: 1, colorScheme: THEME });
     await context.addInitScript(([theme]) => {
-      window.localStorage.setItem('marketpulse_theme', theme);
+      window.localStorage.setItem('shopniro_theme', theme);
       window.localStorage.setItem('shopniro_locale', 'en');
     }, [THEME]);
     const guest = await context.newPage();

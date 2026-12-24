@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "id": "GHSA-rwwr-mcmf-whxp",
+    "package": "plist",
+    "expires": "2027-03-31",
+    "reason": "Uncontrolled recursion in plist's binary property-list parser. The fix is only in plist 5.0.1, an ESM-only major release; @capacitor/cli, native-run, xcode/simple-plist and electron-builder all pin plist ^3 and none has moved yet. plist is reached only through those build tools, for iOS and macOS property lists. ShopNiro builds only the Android APK and the Windows app, and the production server never loads it. Forcing plist 5 into CommonJS build tools is riskier than the advisory. Re-check when Capacitor or electron-builder upgrade plist."
+  }
+]

@@ -2,7 +2,7 @@
 // the default and needs no class), and it starts the map poster download. It is a separate file because the production
 // CSP only allows scripts from our own origin.
 try {
-  if (window.localStorage.getItem('marketpulse_theme') === 'dark') document.documentElement.classList.add('dark');
+  if (window.localStorage.getItem('shopniro_theme') === 'dark') document.documentElement.classList.add('dark');
 } catch (error) {
   // Storage can be blocked; the page then simply starts light.
 }
