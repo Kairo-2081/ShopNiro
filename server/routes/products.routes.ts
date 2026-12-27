@@ -405,6 +405,12 @@ router.patch('/:id/status', requireAuth, requireRole(['seller', 'admin']), valid
 router.delete('/:id', requireAuth, requireRole(['seller', 'admin']), validateParams(resourceIdParam), async (req: AuthRequest, res) => {
   try {
     const { id } = req.params;
+    const existing = await query(`SELECT * FROM shopniro_product_get($1)`, [id]);
+    if (existing.rows.length === 0) return res.status(404).json({ error: 'Product not found' });
+    if (req.user!.role === 'seller' && req.user!.entityId !== (existing.rows[0] as any).seller_id) {
+      return res.status(403).json({ error: 'You can only delete products from your own store.' });
+    }
+
     await query(`SELECT * FROM shopniro_product_delete($1)`, [id]);
     res.json({ success: true, message: 'Product deleted' });
   } catch (error: any) {
