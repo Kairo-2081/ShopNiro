@@ -306,9 +306,9 @@ export const RiderSignupModal: React.FC<RiderSignupModalProps> = ({ isOpen, onCl
 
             {hasCv !== null && resumeFields.map((field) => (
               <div key={field.key} className="space-y-1">
-                <label className="block text-xs font-semibold text-surface-700 dark:text-surface-300">{field.title}</label>
+                <label htmlFor={`rider-signup-${field.key}`} className="block text-xs font-semibold text-surface-700 dark:text-surface-300">{field.title}</label>
                 {missingFields.includes(field.key) && <p className="text-xs text-warning-700 dark:text-warning-300">{t('infoNotFoundManual')}</p>}
-                <textarea rows={2} value={field.value} onChange={(e) => field.set(e.target.value)} placeholder={field.placeholder} className={fieldClass} />
+                <textarea id={`rider-signup-${field.key}`} rows={2} value={field.value} onChange={(e) => field.set(e.target.value)} placeholder={field.placeholder} className={fieldClass} />
               </div>
             ))}
           </section>

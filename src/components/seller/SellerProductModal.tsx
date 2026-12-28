@@ -412,10 +412,10 @@ export const SellerProductModal: React.FC<SellerProductModalProps> = ({
           )}
 
           <div>
-            <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
+            <label htmlFor="seller-product-title" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
               Product Title *
             </label>
-            <input
+            <input id="seller-product-title"
               type="text"
               required
               maxLength={80}
@@ -432,10 +432,10 @@ export const SellerProductModal: React.FC<SellerProductModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
+              <label htmlFor="seller-product-category" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
                 Category *
               </label>
-              <select
+              <select id="seller-product-category"
                 required
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
@@ -450,10 +450,10 @@ export const SellerProductModal: React.FC<SellerProductModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
+              <label htmlFor="seller-product-status" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
                 {t('productStatusLabel')}
               </label>
-              <select
+              <select id="seller-product-status"
                 value={status}
                 onChange={(e) => setStatus(e.target.value as ProductStatus)}
                 className="w-full p-2.5 bg-surface-50 dark:bg-[#181F2A] border border-surface-200 dark:border-surface-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-success-500 text-surface-900 dark:text-white"
@@ -466,10 +466,10 @@ export const SellerProductModal: React.FC<SellerProductModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
+              <label htmlFor="seller-product-price" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
                 Unit Price (BDT) *
               </label>
-              <input
+              <input id="seller-product-price"
                 type="number"
                 step="0.01"
                 required
@@ -483,10 +483,10 @@ export const SellerProductModal: React.FC<SellerProductModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
+              <label htmlFor="seller-product-stock-quantity" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
                 Stock Quantity *
               </label>
-              <input
+              <input id="seller-product-stock-quantity"
                 type="number"
                 required
                 min="0"
@@ -497,10 +497,10 @@ export const SellerProductModal: React.FC<SellerProductModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
+              <label htmlFor="seller-product-voucher-code" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">
                 Voucher Code (Optional)
               </label>
-              <input
+              <input id="seller-product-voucher-code"
                 type="text"
                 value={voucher}
                 onChange={(e) => setVoucher(e.target.value)}
@@ -530,13 +530,13 @@ export const SellerProductModal: React.FC<SellerProductModalProps> = ({
 
           <section className="space-y-2">
             <div className="flex items-baseline justify-between gap-3">
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold">{t('productImagesLabel')}</label>
+              <label htmlFor="seller-product-primary-image" className="block text-surface-700 dark:text-surface-300 font-semibold">{t('productImagesLabel')}</label>
               <span className="shrink-0 text-micro tabular-nums text-surface-500 dark:text-surface-400">
                 {[image, ...additionalImages].filter((url) => url.trim()).length}/7
               </span>
             </div>
             <div className="flex gap-2">
-              <input
+              <input id="seller-product-primary-image"
                 type="url"
                 value={image}
                 onChange={(e) => setImage(e.target.value)}
@@ -641,7 +641,7 @@ export const SellerProductModal: React.FC<SellerProductModalProps> = ({
 
           <div>
             <div className="flex items-center justify-between gap-3 mb-1">
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold">Product description · up to 300 words</label>
+              <label htmlFor="seller-product-description" className="block text-surface-700 dark:text-surface-300 font-semibold">Product description · up to 300 words</label>
               <button
                 type="button"
                 onClick={() => void handleAICopy('description')}
@@ -652,7 +652,7 @@ export const SellerProductModal: React.FC<SellerProductModalProps> = ({
                 {aiCopyLoading.description ? 'Working...' : description.trim() ? 'Enhance with AI' : 'Draft with AI'}
               </button>
             </div>
-            <textarea
+            <textarea id="seller-product-description"
               rows={3}
               maxLength={2200}
               value={description}

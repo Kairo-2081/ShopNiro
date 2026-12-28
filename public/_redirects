@@ -1,0 +1,6 @@
+# Netlify: send any path that is not a real file to the app, so /terms, /privacy, /refunds and /delivery open when
+# visited directly or reloaded instead of showing Netlify's 404. Real files (assets, landing images, theme-init.js)
+# still win, because a 200 rewrite without "!" only applies when no file exists at that path.
+# Vercel does the same through the rewrite in vercel.json. The API lives on Render (see src/apiConfig.ts), so no
+# /api rule is needed here.
+/*    /index.html   200

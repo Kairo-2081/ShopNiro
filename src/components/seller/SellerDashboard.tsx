@@ -307,7 +307,7 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
             <div className="flex min-w-0 flex-1 items-start gap-2.5 sm:items-center">
               <Clock className="w-5 h-5 text-warning-500 shrink-0" />
               <div className="min-w-0 break-words leading-relaxed">
-                <strong className="font-bold">{t('awaitingVerification')}:</strong> {t('completeStoreProfileWhileReview')}
+                <strong className="font-bold">{t('awaitingVerification')}</strong> {t('completeStoreProfileWhileReview')}
               </div>
             </div>
             <button type="button" onClick={() => setIsProfileModalOpen(true)} className="min-h-10 shrink-0 rounded-full border border-warning-700/40 px-3 text-xs font-bold text-warning-900 hover:bg-warning-100 dark:text-warning-200 dark:hover:bg-warning-950/50">
@@ -675,7 +675,7 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({
 
                       {/* Fulfillment Status Selector */}
                       <div className="flex items-center gap-2">
-                        <span className="text-surface-500 dark:text-surface-400 font-medium">{t('fulfillment')}:</span>
+                        <span className="text-surface-500 dark:text-surface-400 font-medium">{t('fulfillment')}</span>
                         <select
                           value={fulfillmentStatus}
                           onChange={(e) => onUpdateOrderStatus(order.Order_ID, e.target.value)}

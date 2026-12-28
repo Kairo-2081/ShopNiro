@@ -7,7 +7,7 @@ for (const theme of ['dark', 'light'] as const) {
   test(`checkout works and fits the screen in the ${theme} theme`, async ({ page }) => {
     await clearCartAndOrders();
     await blockNonLocalTraffic(page);
-    await page.addInitScript((value) => localStorage.setItem('marketpulse_theme', value), theme);
+    await page.addInitScript((value) => localStorage.setItem('shopniro_theme', value), theme);
     await seedCart({ [E2E.products.blanket.id]: 1 });
     await openStorefront(page);
     await expect(page.locator('html')).toHaveClass(theme === 'dark' ? /dark/ : /^(?!.*dark).*$/);

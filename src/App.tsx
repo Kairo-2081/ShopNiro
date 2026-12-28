@@ -125,6 +125,8 @@ export default function App() {
   const [isCartLoading, setIsCartLoading] = React.useState(false);
   const [wishlistProductIds, setWishlistProductIds] = React.useState<string[]>([]);
   const [toastMessages, setToastMessages] = React.useState<AppToast[]>([]);
+  // Read out inside the cart drawer, which opens after an add and is modal, so a live region on the page would go unheard.
+  const [cartAnnouncement, setCartAnnouncement] = React.useState<{ id: number; text: string } | null>(null);
   const toastSequence = React.useRef(0);
   const catalogSearchSequence = React.useRef(0);
 
@@ -765,6 +767,7 @@ export default function App() {
       await api.addToCart(selectedCustomer.Customer_ID, product.Product_ID, quantity, size);
       const updatedCart = await api.getCart(selectedCustomer.Customer_ID);
       setCart(updatedCart);
+      setCartAnnouncement({ id: Date.now(), text: t('addedToCartNamed', { name: product.Name }) });
       setIsCartOpen(true);
     } catch (err: any) {
       showToast(err.message || 'Failed to add item to cart', 'error');
@@ -1596,7 +1599,8 @@ export default function App() {
         <CartDrawer
           isOpen={isCartOpen}
           isLoading={isCartLoading}
-          onClose={() => setIsCartOpen(false)}
+          onClose={() => { setIsCartOpen(false); setCartAnnouncement(null); }}
+          announcement={cartAnnouncement}
           cartItems={cart}
           onUpdateQuantity={handleUpdateCartQuantity}
           onRemoveItem={handleRemoveFromCart}

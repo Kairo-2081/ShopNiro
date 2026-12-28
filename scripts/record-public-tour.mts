@@ -31,7 +31,7 @@ try {
     recordVideo: { dir: TMP, size: { width: 1280, height: 720 } },
   });
   await context.addInitScript(([theme]) => {
-    window.localStorage.setItem('marketpulse_theme', theme);
+    window.localStorage.setItem('shopniro_theme', theme);
     window.localStorage.setItem('shopniro_locale', 'en');
   }, [THEME]);
   const page = await context.newPage();

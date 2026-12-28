@@ -613,6 +613,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 type="text"
                 value={sellerSearch}
                 onChange={(e) => setSellerSearch(e.target.value)}
+                aria-label={t('searchSellersPlaceholder')}
                 placeholder={t('searchSellersPlaceholder')}
                 className="w-full pl-9 pr-3 py-2 bg-surface-50 dark:bg-[#181F2A] border border-surface-200 dark:border-surface-700 rounded-full text-xs text-surface-900 dark:text-white placeholder-surface-400 dark:placeholder-surface-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
@@ -761,8 +762,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </h3>
             <form onSubmit={handleCreateCategory} className="space-y-3 text-xs">
               <div>
-                <label className="block text-surface-600 dark:text-surface-400 mb-1 font-medium">{t('categoryName')} *</label>
-                <input
+                <label htmlFor="admin-category-name" className="block text-surface-600 dark:text-surface-400 mb-1 font-medium">{t('categoryName')} *</label>
+                <input id="admin-category-name"
                   type="text"
                   required
                   value={newCategoryName}

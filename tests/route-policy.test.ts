@@ -98,6 +98,7 @@ test('public API routes are exactly the reviewed list', () => {
     'GET /api/auth/oauth/registration',
     'GET /api/bundles',
     'GET /api/categories',
+    'GET /api/cron/schema-drift',
     'GET /api/health',
     'GET /api/ready',
     'GET /api/maps/reverse',
@@ -151,12 +152,17 @@ test('readiness endpoint is registered before API authentication middleware', ()
   assert.ok(readinessIndex < authPolicyIndex, 'readiness route should bypass API authentication middleware');
 });
 
-const cronRoutes = ['/api/cron/expire-orders', '/api/cron/refunds', '/api/cron/reconcile-payments'];
+const cronRoutes: Array<[string, string]> = [
+  ['POST', '/api/cron/expire-orders'],
+  ['POST', '/api/cron/refunds'],
+  ['POST', '/api/cron/reconcile-payments'],
+  ['GET', '/api/cron/schema-drift'],
+];
 
 test('cron routes require a configured matching secret', async () => {
-  for (const path of cronRoutes) {
-    const response = await request('POST', path);
-    assert.ok([401, 503].includes(response.status), `${path} returned ${response.status}`);
+  for (const [method, path] of cronRoutes) {
+    const response = await request(method, path);
+    assert.ok([401, 503].includes(response.status), `${method} ${path} returned ${response.status}`);
   }
 });
 
@@ -165,10 +171,10 @@ test('every cron route reaches its own secret check instead of the login wall', 
   const previous = process.env.CRON_SECRET;
   process.env.CRON_SECRET = randomBytes(24).toString('hex');
   try {
-    for (const path of cronRoutes) {
-      const wrong = await request('POST', path, {}, { authorization: '******' });
-      assert.equal(wrong.status, 401, `${path} with a wrong secret returned ${wrong.status}`);
-      assert.equal(wrong.body?.error, 'Unauthorized.', `${path} was stopped by the login wall, not the cron secret check`);
+    for (const [method, path] of cronRoutes) {
+      const wrong = await request(method, path, method === 'GET' ? undefined : {}, { authorization: '******' });
+      assert.equal(wrong.status, 401, `${method} ${path} with a wrong secret returned ${wrong.status}`);
+      assert.equal(wrong.body?.error, 'Unauthorized.', `${method} ${path} was stopped by the login wall, not the cron secret check`);
     }
   } finally {
     if (previous === undefined) delete process.env.CRON_SECRET;

@@ -14,6 +14,8 @@ interface CartDrawerProps {
   onUpdateQuantity: (cartId: string, quantity: number) => void;
   onRemoveItem: (cartId: string) => void;
   onCheckout: () => void;
+  /** What was just added, read out by screen readers when the drawer opens or the add happens with it open. */
+  announcement?: { id: number; text: string } | null;
 }
 
 export const CartDrawer: React.FC<CartDrawerProps> = ({
@@ -24,11 +26,21 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   onUpdateQuantity,
   onRemoveItem,
   onCheckout,
+  announcement = null,
 }) => {
   const { t } = useLocale();
   const [shouldRender, setShouldRender] = React.useState(isOpen);
   const [visible, setVisible] = React.useState(isOpen);
   const drawerRef = useFocusTrap<HTMLElement>(isOpen);
+  // A live region only speaks when its text changes after it is on the page, so the message is set a moment after the
+  // drawer mounts.
+  const [spokenAnnouncement, setSpokenAnnouncement] = React.useState('');
+  React.useEffect(() => {
+    setSpokenAnnouncement('');
+    if (!announcement) return undefined;
+    const timer = window.setTimeout(() => setSpokenAnnouncement(announcement.text), 150);
+    return () => window.clearTimeout(timer);
+  }, [announcement]);
 
   React.useEffect(() => {
     if (isOpen) {
@@ -88,6 +100,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <div className="w-8 h-8 rounded-full bg-brand-600/10 dark:bg-brand-950 flex items-center justify-center text-brand-600 dark:text-brand-400">
               <ShoppingCart className="w-4 h-4" />
             </div>
+            <p id="cart-drawer-announcement" role="status" className="sr-only">{spokenAnnouncement}</p>
             <h2 id="cart-drawer-title" className="font-bold text-surface-900 dark:text-white text-base">{t('cartTitle')}</h2>
             <span className="bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-bold px-2.5 py-0.5 rounded-full border border-brand-200 dark:border-brand-900">
               {cartItems.length}

@@ -60,6 +60,12 @@ export const useFocusTrap = <T extends HTMLElement>(isActive: boolean) => {
         && previouslyFocused.isConnected
         ? previouslyFocused
         : null;
+      // When one dialog replaces another (the cart drawer opening checkout), the new dialog may already have focus by
+      // the time this one unmounts. Handing focus back to the page would leave the open dialog without it, and Tab would
+      // then walk the page behind it.
+      const active = document.activeElement;
+      const openDialog = active instanceof HTMLElement ? active.closest('[aria-modal="true"]') : null;
+      if (openDialog && openDialog !== dialog && openDialog.isConnected) return;
       const restoreTarget = previousOutsideTarget || lastFocusTargetOutsideDialog;
       if (restoreTarget?.isConnected) restoreTarget.focus();
     };

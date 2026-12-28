@@ -23,7 +23,7 @@ for (const screen of screens) {
     try {
       await blockNonLocalTraffic(page);
       await page.addInitScript(() => {
-        localStorage.setItem('marketpulse_theme', 'dark');
+        localStorage.setItem('shopniro_theme', 'dark');
         localStorage.setItem('shopniro_locale', 'en');
       });
       await page.goto(screen.path);

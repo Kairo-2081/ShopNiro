@@ -126,9 +126,9 @@ export const AdminSignupModal: React.FC<AdminSignupModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">Username *</label>
+              <label htmlFor="admin-signup-username" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">Username *</label>
               <div className="relative">
-                <input
+                <input id="admin-signup-username"
                   type="text"
                   required
                   placeholder="e.g. elena_admin"
@@ -141,8 +141,8 @@ export const AdminSignupModal: React.FC<AdminSignupModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">Full Legal Name *</label>
-              <input
+              <label htmlFor="admin-signup-full-legal-name" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">Full Legal Name *</label>
+              <input id="admin-signup-full-legal-name"
                 type="text"
                 required
                 placeholder="e.g. Elena Rostova"
@@ -155,9 +155,9 @@ export const AdminSignupModal: React.FC<AdminSignupModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">Official Email *</label>
+              <label htmlFor="admin-signup-official-email" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">Official Email *</label>
               <div className="relative">
-                <input
+                <input id="admin-signup-official-email"
                   type="email"
                   required
                   placeholder="elena@marketplace.com"
@@ -170,9 +170,9 @@ export const AdminSignupModal: React.FC<AdminSignupModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">Set Password *</label>
+              <label htmlFor="admin-signup-set-password" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">Set Password *</label>
               <div className="relative">
-                <input
+                <input id="admin-signup-set-password"
                   type={showPasswordState ? 'text' : 'password'}
                   required
                   placeholder="Set admin password"
@@ -196,9 +196,9 @@ export const AdminSignupModal: React.FC<AdminSignupModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">Phone Number *</label>
+              <label htmlFor="admin-signup-phone-number" className="block text-surface-700 dark:text-surface-300 font-semibold mb-1">Phone Number *</label>
               <div className="relative">
-                <input
+                <input id="admin-signup-phone-number"
                   type="tel"
                   required
                   placeholder="+880 1XXX-XXXXXX"
@@ -216,8 +216,8 @@ export const AdminSignupModal: React.FC<AdminSignupModalProps> = ({
             <h4 className="font-semibold text-surface-900 dark:text-white mb-2 flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-brand-500" /> {t('operationalOfficeAddress')}
             </h4>
-            <div className="mb-3">
-              <label className="block text-surface-600 dark:text-surface-400 mb-1">Location *</label>
+            <div className="mb-3" role="group" aria-labelledby="admin-signup-location">
+              <p id="admin-signup-location" className="block text-surface-600 dark:text-surface-400 mb-1">Location *</p>
               <AccountLocationPicker
                 onAddressSelected={(selectedAddress) => {
                   setHasSelectedLocation(Boolean(selectedAddress));
@@ -229,8 +229,8 @@ export const AdminSignupModal: React.FC<AdminSignupModalProps> = ({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-surface-600 dark:text-surface-400 mb-1">{t('buildingFloor')}</label>
-                <input
+                <label htmlFor="admin-signup-building-floor" className="block text-surface-600 dark:text-surface-400 mb-1">{t('buildingFloor')}</label>
+                <input id="admin-signup-building-floor"
                   type="text"
                   placeholder="e.g. Floor 12"
                   value={address.House_Name}
@@ -239,8 +239,8 @@ export const AdminSignupModal: React.FC<AdminSignupModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-surface-600 dark:text-surface-400 mb-1">Street Address *</label>
-                <input
+                <label htmlFor="admin-signup-street-address" className="block text-surface-600 dark:text-surface-400 mb-1">Street Address *</label>
+                <input id="admin-signup-street-address"
                   type="text"
                   required
                   placeholder="e.g. 1 Marketplace Plaza"
@@ -250,8 +250,8 @@ export const AdminSignupModal: React.FC<AdminSignupModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-surface-600 dark:text-surface-400 mb-1">City *</label>
-                <input
+                <label htmlFor="admin-signup-city" className="block text-surface-600 dark:text-surface-400 mb-1">City *</label>
+                <input id="admin-signup-city"
                   type="text"
                   required
                   placeholder="e.g. San Jose"
@@ -261,8 +261,8 @@ export const AdminSignupModal: React.FC<AdminSignupModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-surface-600 dark:text-surface-400 mb-1">{t('postalCode')}</label>
-                <input
+                <label htmlFor="admin-signup-postal-code" className="block text-surface-600 dark:text-surface-400 mb-1">{t('postalCode')}</label>
+                <input id="admin-signup-postal-code"
                   type="text"
                   placeholder="e.g. 95113"
                   value={address.Postal_Code}

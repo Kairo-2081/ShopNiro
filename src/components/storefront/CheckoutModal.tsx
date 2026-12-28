@@ -103,6 +103,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const submissionInProgressRef = React.useRef(false);
   const idempotencyRequestRef = React.useRef<{ fingerprint: string; key: string } | null>(null);
   const dialogRef = useFocusTrap<HTMLDivElement>(isOpen);
+  const orderPlacedHeadingRef = React.useRef<HTMLHeadingElement>(null);
+  // The form that held focus is gone once the order exists; without this, focus falls to the page and a screen reader
+  // says nothing.
+  React.useEffect(() => {
+    if (createdOrder) orderPlacedHeadingRef.current?.focus();
+  }, [createdOrder]);
 
   React.useEffect(() => {
     if (!isOpen) return;
@@ -394,7 +400,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div className="success-burst mx-auto grid h-14 w-14 place-items-center rounded-full border border-success-200 bg-success-100 text-success-700 dark:border-success-800 dark:bg-success-950/60 dark:text-success-300">
                   <CheckCircle2 aria-hidden="true" className="h-7 w-7" />
                 </div>
-                <h3 className="mt-4 text-2xl font-bold text-surface-900 dark:text-white">{t('orderPlaced')}</h3>
+                <h3 ref={orderPlacedHeadingRef} tabIndex={-1} className="mt-4 text-2xl font-bold text-surface-900 outline-none dark:text-white">{t('orderPlaced')}</h3>
                 <p className="mt-2 text-sm text-surface-600 dark:text-surface-300">
                   {createdOrder.Payment_Status === 'paid' ? t('paymentConfirmed') : t('payCourierOnArrival')}
                 </p>
@@ -554,7 +560,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <button
                       type="button"
                       aria-pressed={paymentMethod === 'bkash'}
-                      aria-label={t('selectPaymentMethod', { method: 'bKash' })}
                       onClick={() => setPaymentMethod('bkash')}
                       className={`w-full text-left p-4 rounded-2xl border-2 transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between ${
                         paymentMethod === 'bkash'
@@ -564,7 +569,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <div className="w-9 h-9 rounded-xl bg-[#E2136E] text-white font-black text-sm flex items-center justify-center shadow-xs">
+                          <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-[#E2136E] text-white font-black text-sm flex items-center justify-center shadow-xs">
                             ব
                           </div>
                           <div className="min-w-0">
@@ -592,7 +597,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <button
                       type="button"
                       aria-pressed={paymentMethod === 'nagad'}
-                      aria-label={t('selectPaymentMethod', { method: 'Nagad' })}
                       onClick={() => setPaymentMethod('nagad')}
                       className={`w-full text-left p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                         paymentMethod === 'nagad'
@@ -602,7 +606,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <div className="w-9 h-9 rounded-xl bg-[#F7941D] text-white font-black text-sm flex items-center justify-center shadow-xs">
+                          <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-[#F7941D] text-surface-950 font-black text-sm flex items-center justify-center shadow-xs">
                             না
                           </div>
                           <div className="min-w-0">
@@ -626,7 +630,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <button
                       type="button"
                       aria-pressed={paymentMethod === 'rocket'}
-                      aria-label={t('selectPaymentMethod', { method: 'Rocket' })}
                       onClick={() => setPaymentMethod('rocket')}
                       className={`w-full text-left p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                         paymentMethod === 'rocket'
@@ -635,7 +638,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-[#8C3494] text-white font-black text-xs flex items-center justify-center shadow-xs">
+                        <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-[#8C3494] text-white font-black text-xs flex items-center justify-center shadow-xs">
                           DBBL
                         </div>
                         <div className="min-w-0">
@@ -658,7 +661,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <button
                       type="button"
                       aria-pressed={paymentMethod === 'visa_mastercard'}
-                      aria-label={t('selectPaymentMethod', { method: t('cardsNetBanking') })}
                       onClick={() => setPaymentMethod('visa_mastercard')}
                       className={`w-full text-left p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                         paymentMethod === 'visa_mastercard'
@@ -667,7 +669,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-[#a99b72] text-white flex items-center justify-center shadow-xs">
+                        <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-[#a99b72] text-white flex items-center justify-center shadow-xs">
                           <CreditCard className="w-4 h-4" />
                         </div>
                         <div>
@@ -692,7 +694,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <button
                       type="button"
                       aria-pressed={paymentMethod === 'cash_on_delivery'}
-                      aria-label={t('selectPaymentMethod', { method: t('cashOnDeliveryCod') })}
                       onClick={() => setPaymentMethod('cash_on_delivery')}
                       className={`sm:col-span-2 w-full text-left p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-wrap items-center justify-between gap-3 ${
                         paymentMethod === 'cash_on_delivery'
@@ -701,7 +702,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-success-600 text-white flex items-center justify-center shadow-xs">
+                        <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-success-600 text-white flex items-center justify-center shadow-xs">
                           <Banknote className="w-4 h-4" />
                         </div>
                         <div className="min-w-0">
@@ -848,7 +849,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       paymentMethod === 'bkash'
                         ? 'bg-[#E2136E] hover:bg-[#c20f5e] shadow-[#E2136E]/30'
                         : paymentMethod === 'nagad'
-                        ? 'bg-[#F7941D] hover:bg-[#df8213] shadow-[#F7941D]/30'
+                        ? 'bg-[#F7941D] hover:bg-[#df8213] shadow-[#F7941D]/30 text-surface-950!'
                         : paymentMethod === 'rocket'
                         ? 'bg-[#8C3494] hover:bg-[#77287e] shadow-[#8C3494]/30'
                         : paymentMethod === 'cash_on_delivery'

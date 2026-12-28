@@ -22,6 +22,8 @@ export const PUBLIC_API_RULES: Array<[string, RegExp]> = [
   ['POST', /^\/api\/support\/requests$/],
   ['GET', /^\/api\/riders\/payroll\/settle$/],
   ['POST', /^\/api\/cron\/(expire-orders|refunds|reconcile-payments)$/],
+  // The daily Production schema watch reads this with the cron secret. requireCronSecret guards it, not a session.
+  ['GET', /^\/api\/cron\/schema-drift$/],
 ];
 
 export function isPublicApiRoute(method: string, path: string): boolean {
