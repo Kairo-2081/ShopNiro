@@ -43,7 +43,7 @@ jobs:
           # first failing command, so before this a failed order expiry also skipped the refunds call.
           failed=0
           for job in expire-orders refunds; do
-            if ! curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/cron/$job"; then
+            if ! curl --fail-with-body -sS -X POST -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/cron/$job"; then
               echo "::error::Scheduled job $job failed. See docs/runbooks/scheduled-jobs-failing.md."
               failed=1
             fi
