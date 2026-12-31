@@ -29,6 +29,10 @@ the scheduled jobs, the nightly reconciliation and the schema watch all failed, 
 six free web services, four of them other projects, so the shared hours ran out with days of the month left. It will happen
 again each month until production moves to a paid instance or the other free services are suspended.
 
+**It happened again on 12 Dec 2026.** All six free services in the workspace were suspended at 22:30 UTC, for the same reason, only
+12 days into the month, and were still suspended on 30 Dec. Six services sharing one allowance can spend it much faster than one
+kept awake.
+
 ## What to do about it
 
 - Before the first live payment ([first live payment](first-live-payment.md)), either move production to the cheapest paid
@@ -44,6 +48,6 @@ again each month until production moves to a paid instance or the other free ser
 | Date decided | 15 Nov 2026 |
 | Decided by | The owner |
 | Plan for staging / production | free / free |
-| Free instance hours used this month (read from Render) | November: exhausted on 28 Nov; production suspended until 1 Dec |
+| Free instance hours used this month (read from Render) | November: exhausted on 28 Nov; production suspended until 1 Dec. December: exhausted on 12 Dec |
 | Cold-start time of production after an idle gap (measured) | |
 | Moved to a paid instance on | |

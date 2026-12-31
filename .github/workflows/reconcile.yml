@@ -47,7 +47,11 @@ jobs:
             fi
             case "$http_code" in
               401) echo "Hint: CRON_SECRET in GitHub does not match CRON_SECRET on the app (the app that APP_URL points at)." ;;
-              503) echo "Hint: the app has no CRON_SECRET set, or its database is not ready (check /api/ready)." ;;
+              503) if grep -qi 'service has been suspended' "$body_file"; then
+                     echo "Hint: Render has suspended the service, so the app is not running. See docs/launch-checks/render-instance-type.md."
+                   else
+                     echo "Hint: the app has no CRON_SECRET set, or its database is not ready (check /api/ready)."
+                   fi ;;
               409) echo "Hint: another reconciliation run is still in progress; try again shortly." ;;
             esac
             exit 1
